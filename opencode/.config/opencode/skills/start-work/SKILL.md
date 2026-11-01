@@ -7,6 +7,8 @@ description: Start working on a project using an existing gameplan file. Use whe
 
 Start implementation work on a project by reading the gameplan and coordinating tasks.
 
+Read `~/workspace/gameplans/AGENTS.md` before editing. The gameplan is the single source of truth for status, tasks, blockers, decisions, and progress.
+
 ## Expected Arguments
 
 This skill requires:
@@ -27,7 +29,8 @@ If the identifier is not provided, list available gameplan files in `~/workspace
    - Objectives
    - Acceptance criteria
    - Tasks (with their completion status)
-   - Open questions
+    - Open questions
+    - Current status, milestones, blockers, decisions, and progress log
 
 ### 2. Validate Workspace
 
@@ -42,12 +45,13 @@ If the identifier is not provided, list available gameplan files in `~/workspace
 2. Review completed tasks in the gameplan.
 3. Identify the next pending task(s) to work on.
 4. If there are open questions marked as blockers, surface them to the user first.
+5. Set status to `in-progress` when implementation begins and update the `Updated` date.
 
 ### 4. Execute Tasks
 
 For each pending task in the gameplan:
 
-1. **Mark task as in-progress**
+1. **Select the next concrete unchecked task** and preserve existing task history.
 2. **Analyze the task** -- understand what needs to be done.
 3. **Research** relevant code sections, dependencies, architecture as needed.
 4. **Implement the changes** following the proposed approach in the gameplan.
@@ -59,10 +63,10 @@ For each pending task in the gameplan:
 After completing **each task** (not just at the end), update the gameplan:
 
 1. Mark completed tasks with `[x]`.
-2. Add an entry to the Progress Log with the date and a summary.
-3. Update the Notes section with any discoveries.
-4. Add new tasks if the scope expanded.
-5. Update Open Questions if any arose.
+2. Update the `Updated` date.
+3. Add an entry to the Progress Log with the date and a summary.
+4. Update Notes, Decisions, Blockers, or Milestones when relevant.
+5. Add new tasks if the scope expanded; mark dropped tasks `[-]`, never delete them.
 6. If `~/workspace/gameplans/` is version-controlled, commit the gameplan file after diff review and user approval:
    ```bash
    cd ~/workspace/gameplans
@@ -88,4 +92,6 @@ At regular intervals or after significant progress:
 - **Commit the gameplan after every task completion, after approval, when version-controlled**.
 - Keep the gameplan updated as the single source of truth.
 - Surface blockers and open questions early.
+- Mark `blocked` when progress cannot continue; record the dependency under Blockers.
+- Before `complete`, verify success criteria and record remaining limitations or follow-up work.
 - Write research output to `~/workspace/gameplans/llm-notes/` and commit after diff review.

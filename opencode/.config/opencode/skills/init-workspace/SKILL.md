@@ -7,6 +7,8 @@ description: Initialize a git worktree and centralized gameplan for new work.
 
 Initialize a new workspace by creating a git worktree and a centralized gameplan file.
 
+Read `~/workspace/gameplans/AGENTS.md` before creating the plan. Use its SilverBullet-compatible Markdown and project-lifecycle conventions.
+
 ## Expected Arguments
 
 This skill requires two pieces of information:
@@ -51,7 +53,13 @@ If either piece of information is missing, prompt the user for it.
 Create `~/workspace/gameplans/gameplan-<identifier>.md` with the following template:
 
 ```markdown
-# Gameplan: <IDENTIFIER>
+# <Project Name>
+
+Status: idea
+Owner:
+Created: <current date>
+Updated: <current date>
+Target:
 
 ## Information
 - **Identifier**: <identifier>
@@ -62,6 +70,15 @@ Create `~/workspace/gameplans/gameplan-<identifier>.md` with the following templ
 ## Objective
 <To be filled -- describe what this work is about>
 
+## Success Criteria
+- [ ] <Observable result>
+
+## Scope
+### In scope
+- <Item>
+### Out of scope
+- <Item>
+
 ## Acceptance Criteria
 <To be filled -- define what "done" looks like>
 
@@ -71,6 +88,11 @@ Create `~/workspace/gameplans/gameplan-<identifier>.md` with the following templ
 ## Tasks
 - [ ] Task 1
 - [ ] Task 2
+
+## Decisions
+
+## Blockers
+- None
 
 ## Open Questions
 <Blockers or ambiguities to resolve before starting>
