@@ -34,6 +34,17 @@ These are fixed directories. Do not guess or ask for them.
 | `~/workspace/gameplans/` | Gameplans and specifications | **yes** |
 | `~/workspace/gameplans/llm-notes/` | Research output and notes | **yes** |
 
+Common project locations:
+
+| Path | Description |
+|------|-------------|
+| `~/workspace/personal/sb-notes/` | Personal SilverBullet installation |
+| `~/workspace/personal/sb-notes/spaces/notes/` | SilverBullet notes space |
+| `~/workspace/notes/signalshore/` | Signalshore project |
+| `~/workspace/notes/signalshore/assets/` | Signalshore project assets/media |
+
+When a task names SilverBullet or Signalshore, inspect the corresponding project path and nearest `AGENTS.md` first.
+
 - **Gameplan location**: `~/workspace/gameplans/gameplan-<identifier>.md`
 - **Research location**: `~/workspace/gameplans/llm-notes/<name>.md`
 
