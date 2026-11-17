@@ -60,6 +60,8 @@ Keep gameplans and notes version-controlled when the repository is available. Sh
    - `git fetch origin`
 
 3. **Fresh worktree** — `~/workspace/<repo>-<identifier>`
+   - include the EPT ticket ID in every worktree name/path: `~/workspace/<repo>-<EPT-ticket>-<identifier>`
+   - if the EPT ticket ID is unknown, ask before creating the worktree
    - descriptive branch name without ticket prefix
 
 4. **Implement** — per gameplan tasks
@@ -74,15 +76,16 @@ Keep gameplans and notes version-controlled when the repository is available. Sh
 ## Conventions
 
 - Branch: descriptive identifier, no ticket prefix
-- Worktree: `~/workspace/<repo>-<identifier>`
+- Worktree: `~/workspace/<repo>-<EPT-ticket>-<identifier>`; EPT ticket ID required in every worktree name/path
 - Gameplan: `~/workspace/gameplans/gameplan-<identifier>.md`
 - Commit messages: normal English, concise, descriptive
 - Never force push or rewrite history without approval
 
 ## Model Routing
 
-- Planning/design/scoping/research/review/MR prep model: `openai/gpt-5.5`
-- Implementation/code edits/TDD green loop/build/general model: `cloudflare-workers-ai/@cf/moonshotai/kimi-k2.7-code`
+- Default subagent model: `openai/gpt-6-luna`
+- Planning/design/scoping/research/review/MR prep model: `openai/gpt-6.1-sol`
+- Implementation/code edits/TDD green loop/build/general model: `openai/gpt-6-luna`
 - Planning agents: `plan`, `explore`, `research`, `review`
 - Implementation agents: `build`, `general`
 - Before spawning agents: choose model category from task intent, not skill name alone.
@@ -92,11 +95,11 @@ Keep gameplans and notes version-controlled when the repository is available. Sh
 
 | Step | Skill | Model |
 |------|-------|-------|
-| Scope | gameplan workflow | `openai/gpt-5.5` |
-| Design (large projects) | `grill-with-docs` | `openai/gpt-5.5` |
-| Implement | `implement` | `cloudflare-workers-ai/@cf/moonshotai/kimi-k2.7-code` |
-| Review | `code-review` | `openai/gpt-5.5` |
-| Delivery | repository process | `openai/gpt-5.5` |
+| Scope | gameplan workflow | `openai/gpt-6.1-sol` |
+| Design (large projects) | `grill-with-docs` | `openai/gpt-6.1-sol` |
+| Implement | `implement` | `openai/gpt-6-luna` |
+| Review | `code-review` | `openai/gpt-6.1-sol` |
+| Delivery | repository process | `openai/gpt-6.1-sol` |
 
 ## Reminders
 
