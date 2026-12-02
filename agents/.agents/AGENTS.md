@@ -54,7 +54,7 @@ Keep gameplans and notes version-controlled when the repository is available. Sh
 
 1. **Gameplan first** — scope in `~/workspace/gameplans/gameplan-<identifier>.md`
    - Identifier, objective, acceptance criteria, approach, tasks, questions
-   - Commit gameplan to `gameplans` repo
+   - Commit gameplan to `gameplans` repo only after explicit user approval
 
 2. **Fresh base** — use the repository's normal base branch
    - `git fetch origin`
@@ -66,7 +66,7 @@ Keep gameplans and notes version-controlled when the repository is available. Sh
 
 4. **Implement** — per gameplan tasks
    - One task at a time, mark `[x]` in gameplan
-   - Commit gameplan progress after each task
+   - Commit gameplan progress after each task only after explicit user approval
    - Frequent typecheck/lint/test
 
 5. **Review** — `/code-review` before MR
@@ -83,29 +83,25 @@ Keep gameplans and notes version-controlled when the repository is available. Sh
 
 ## Model Routing
 
-- Default subagent model: `openai/gpt-6-luna`
-- Planning/design/scoping/research/review/MR prep model: `openai/gpt-6.1-sol`
-- Implementation/code edits/TDD green loop/build/general model: `openai/gpt-6-luna`
-- Planning agents: `plan`, `explore`, `research`, `review`
-- Implementation agents: `build`, `general`
-- Before spawning agents: choose model category from task intent, not skill name alone.
-- Mixed work: use planning model for investigation and decisions, implementation model for file edits and tests.
+- Default / Build: `openai/gpt-6.2-sol`
+- Plan: `openai/gpt-6.2-astra` / manual selection
+- All subagents (`general`, `explore`, `research`, `review`): `openai/gpt-6-luna`
 
 ## Skills used in sequence
 
 | Step | Skill | Model |
 |------|-------|-------|
-| Scope | gameplan workflow | `openai/gpt-6.1-sol` |
-| Design (large projects) | `grill-with-docs` | `openai/gpt-6.1-sol` |
-| Implement | `implement` | `openai/gpt-6-luna` |
-| Review | `code-review` | `openai/gpt-6.1-sol` |
-| Delivery | repository process | `openai/gpt-6.1-sol` |
+| Scope | gameplan workflow | `openai/gpt-6.2-astra` / manual |
+| Design (large projects) | `grill-with-docs` | `openai/gpt-6.2-astra` / manual |
+| Implement | `implement` | `openai/gpt-6.2-sol` |
+| Review | `code-review` | `openai/gpt-6-luna` / subagents |
+| Delivery | repository process | `openai/gpt-6.2-sol` |
 
 ## Reminders
 
 - Ask before file modifications
 - Show diff before committing project code
-- Commit gameplan changes after diff review
+- Commit gameplan changes after diff review and explicit user approval
 - Surface blockers early
 
 ## Safety
@@ -131,6 +127,8 @@ Keep gameplans and notes version-controlled when the repository is available. Sh
 
 ## Git
 
+- No commits or pushes without explicit user approval
+- Local approval workflow: open changed files in VS Code for user review; wait for explicit approval before committing or pushing
 - Never force push or rewrite history without approval
 - Always show the diff before committing
 - Write clear, descriptive commit messages
