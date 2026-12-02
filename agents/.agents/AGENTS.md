@@ -76,6 +76,7 @@ Keep gameplans and notes version-controlled when the repository is available. Sh
 - Branch: descriptive identifier, no ticket prefix
 - Worktree: `~/workspace/<repo>-<identifier>`
 - Gameplan: `~/workspace/gameplans/gameplan-<identifier>.md`
+- LLM-authored Markdown: YAML frontmatter `tags` list containing `"author: llm"`; preserve existing tags; add frontmatter when absent
 - Commit messages: normal English, concise, descriptive
 - Never force push or rewrite history without approval
 
@@ -107,6 +108,9 @@ Keep gameplans and notes version-controlled when the repository is available. Sh
 
 ## Safety
 
+- Before every installation or deployment, local or remote: ask for explicit approval, name the target and proposed changes, then wait for the user's affirmative reply.
+- Scope includes packages, dependencies, scripts, hooks, services, timers, configuration, and Ansible applies. A heads-up, blanket approval, or permission to write or test code is not installation approval. Changed target or scope requires fresh approval.
+
 - Always ask before making any file modifications
 - Never execute destructive commands without explicit approval
 - Preserve existing code structure and conventions
@@ -125,6 +129,11 @@ Keep gameplans and notes version-controlled when the repository is available. Sh
 - Explain proposed changes before implementing them
 - Make minimal, focused changes that address the specific request
 - Avoid refactoring unrelated code unless explicitly asked
+
+## Readability
+
+- Write all code in a readable manner
+- Comments and docstrings mandatory
 
 ## Git
 
