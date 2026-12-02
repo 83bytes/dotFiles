@@ -111,6 +111,11 @@ path=(
   /opt/nvim-linux-x86_64/bin
 )
 
+# Rust compilation cache
+if (( $+commands[sccache] )); then
+    export RUSTC_WRAPPER=sccache
+fi
+
 
 # fnm (Fast Node Manager)
 if (( $+commands[fnm] )); then
