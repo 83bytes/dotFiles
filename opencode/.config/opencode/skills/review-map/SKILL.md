@@ -16,7 +16,16 @@ description: Human review walkthrough for local changes or an MR stack, with wor
 ## User walkthrough
 
 - **Start here:** absolute worktree path, branch, base, one-line purpose, and exact diff command.
-- **Review order:** numbered file or symbol links in reading order. Exact line references when verified. Each stop: what changed, why it matters, and one concrete review question.
+- **Review order:** one numbered entry per logical change, in reading order. Short, descriptive heading and verified `file:line` or `file:start–end` reference. Changed-side lines by default; base-side lines, labeled `base`, for deletion-only changes. No guessed line numbers.
+
+  ```text
+  1. <Short description of the change> — <file>:<line or range>
+     Before: <Behavior at this slice’s comparison base.>
+     After: <Actual behavior in the changed code.>
+  ```
+
+  Concrete behavior, not raw diff or intended behavior. Relevant conditions, edge cases, and regression coverage in `Before` / `After`; review questions under **Risk checks**.
+
 - **Risk checks:** changed contracts, edge cases, compatibility, or rollout concerns relevant to this slice. No generic checklist.
 - **Verification:** commands, observed results, and checks still pending. No assumed passes.
 - **Stack order:** parent-first map with worktree/MR links, dependency, and target per slice. Separate entry for each slice.
