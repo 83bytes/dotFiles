@@ -19,6 +19,11 @@ install: $(PACKAGES) scripts
 $(PACKAGES):
 	-$(STOW_BIN) -t $(TARGET_HOME) $@
 
+# OpenCode package is opt-in to avoid installing personal config on work machines.
+.PHONY: opencode clean-opencode
+opencode:
+	$(STOW_BIN) -t $(TARGET_HOME) opencode
+
 # Scripts target (special location)
 scripts:
 	@mkdir -p $(TARGET_SCRIPTS)
@@ -35,6 +40,9 @@ $(addprefix clean-,$(PACKAGES)):
 clean-scripts:
 	$(STOW_BIN) -t $(TARGET_SCRIPTS) -D scripts
 
+clean-opencode:
+	$(STOW_BIN) -t $(TARGET_HOME) -D opencode
+
 # Help
 help:
 	@echo "Dotfiles Manager"
@@ -44,7 +52,9 @@ help:
 	@echo "  make install        : Stow all packages"
 	@echo "  make <package>      : Stow a specific package (e.g., 'make vim')"
 	@echo "  make scripts        : Stow scripts to $(TARGET_SCRIPTS)"
+	@echo "  make opencode       : Stow OpenCode config and skills to $(TARGET_HOME)"
 	@echo "  make clean          : Unstow all packages"
 	@echo "  make clean-<package>: Unstow a specific package (e.g., 'make clean-vim')"
+	@echo "  make clean-opencode : Unstow OpenCode config and skills"
 	@echo ""
 	@echo "Available packages: $(PACKAGES) scripts"

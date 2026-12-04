@@ -13,7 +13,7 @@ Each top-level directory is a stow package. Stow creates symlinks that mirror th
 | `emacs` | `~/` | `.emacs.d/` | `make emacs` |
 | `gitconfig` | `~/` | `.gitconfig` | `make gitconfig` |
 | `nvim` | `~/.config/nvim/` | Neovim configuration | `make nvim` |
-| `opencode` | `~/.config/opencode/` | OpenCode config, commands | `stow -t $HOME opencode` |
+| `opencode` | `~/.config/opencode/` | OpenCode config, commands, skills | `make opencode` |
 | `scripts` | `~/work_space/scripts/` | Utility scripts (special target path) | `make scripts` |
 | `tmux` | `~/` | `.tmux.conf` | `make tmux` |
 | `vim` | `~/` | `.vimrc` | `make vim` |
@@ -46,6 +46,9 @@ make install
 # Install a single package
 make vim
 
+# Install OpenCode config and skills (opt-in)
+make opencode
+
 # Stow scripts (goes to ~/work_space/scripts/)
 make scripts
 
@@ -54,6 +57,9 @@ make clean
 
 # Remove a single package
 make clean-vim
+
+# Remove OpenCode config and skills
+make clean-opencode
 ```
 
 Or use stow directly:
@@ -68,10 +74,10 @@ stow -t /home/sohom/work_space/scripts scripts
 
 ## Work laptop notes
 
-The `opencode` package is **not symlinked** on my work laptop. It's excluded from the Makefile `PACKAGES` list because the work machine has separate company-specific configuration. The dotfiles version contains only the generic commands.
+The `opencode` package is **not installed automatically** on my work laptop. It is opt-in because the work machine has separate company-specific configuration. The dotfiles version contains generic commands and skills.
 
-To install opencode on a personal machine, stow it manually:
+To install opencode on a personal machine:
 
 ```bash
-stow -t $HOME opencode
+make opencode
 ```
