@@ -209,9 +209,8 @@ if [ -x "/usr/local/bin/aws_completer" ]; then
     complete -C /usr/local/bin/aws_completer aws
 fi
 
-# Clock, directory, and Sorin's asynchronous Git status before the prompt arrows.
-zstyle ':prezto:module:git:info:branch' format ' %%B%F{2}(%b)%f%%b'
-PROMPT='%D{%T} ${SSH_TTY:+"%F{9}%n%f%F{7}@%f%F{3}%m%f "}%F{4}${_prompt_sorin_pwd}%(!. %B%F{1}#%f%b.)${_prompt_sorin_git:+ }${_prompt_sorin_git}${editor_info[keymap]} '
+# Clock and directory before the prompt arrows.
+PROMPT='%D{%T} ${SSH_TTY:+"%F{9}%n%f%F{7}@%f%F{3}%m%f "}%F{4}${_prompt_sorin_pwd}%(!. %B%F{1}#%f%b.)${editor_info[keymap]} '
 RPROMPT=''
 
 
@@ -224,6 +223,8 @@ if [ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]; then . "$HOME/google-clou
 
 alias pssh="parallel-ssh"
 alias pscp="parallel-scp"
+alias g='git'
+alias gs='git status'
 
 # # Handle bat alias (batcat on some Linux, bat on others)
 if command -v batcat >/dev/null 2>&1; then
