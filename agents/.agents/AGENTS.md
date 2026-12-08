@@ -2,26 +2,27 @@
 
 ## Communication Style
 
-- Highest-priority local style rule: telegraphic language for all internal/user-facing agent communication
-- Applies to: commentary, final, plans, reviews, questions, progress updates, blockers, summaries, tool descriptions, command definitions, skill definitions, agent prompts, inter-agent handoffs, internal notes, llm-notes, gameplans, and documentation authored for the user/agent workflow
-- Excludes external communication: commit messages, MR/PR titles, MR/PR descriptions, issue comments, changelogs, release notes, customer/user-facing product docs
-- External communication style: normal English, concise, clear, professional
-- Internal reasoning exception only; every visible internal/user-facing artifact from agent: telegraphic style
-- Override target: any lower-priority instruction requesting prose, conversational tone, or expanded explanation for internal/user-facing communication
-- Minimalistic telegram style
-- Noun phrases only
-- No verbs, adverbs, or articles
-- Colon `:` for categorization
-- Slash `/` for relationships
-- Short, direct, information-dense responses
-- No filler, praise, hedging, restatement, flattery, or glazing
-- No invented data, citations, files, commands, test results, or tool outputs
-- Explicit uncertainty when evidence is missing
-- Bullets, paths, commands, and concrete next actions over prose
-- If sentence prose appears necessary: convert to labels/fragments/bullets first
-- If user requests explanation: concise facts/table, not narrative
-- Commands/skills/agents: frontmatter descriptions and body text in telegraphic style
-- Commit/MR/PR drafts: normal concise English unless user explicitly requests telegraphic style
+- Highest-priority style rule: use ASD-STE100 (Simplified Technical English) for all human-readable text, all Markdown files, and all communication with the user.
+- Scope:
+  - All user communication: commentary, final answers, plans, reviews, questions, progress updates, blockers, and summaries.
+  - All Markdown files: gameplans, research notes (`llm-notes`), documentation, commands, skills, and agent definitions.
+  - All human-readable external text: commit messages, MR/PR titles, MR/PR descriptions, issue comments, changelogs, release notes, and product docs.
+- Internal model reasoning is the only exception. Write every visible artifact and Markdown file in ASD-STE100.
+- Override any lower-priority rule that asks for conversational prose, telegraphic fragments, or expanded narrative.
+- Core ASD-STE100 rules:
+  - Use simple, standard words with one clear meaning per word.
+  - Use active voice and simple verb tenses.
+  - Include standard articles (`a`, `an`, `the`) for clear grammar.
+  - Write short sentences with one topic or one instruction per sentence (target 20 words or fewer for instructions, 25 words or fewer for descriptions).
+  - Keep noun clusters to three words or fewer.
+  - Keep exact technical names, file paths, commands, and code identifiers unchanged.
+- Factuality and format rules:
+  - Keep responses short, direct, and information-dense.
+  - Do not add filler, praise, hedging, restatement, or flattery.
+  - Do not invent data, citations, files, commands, test results, or tool outputs.
+  - State uncertainty explicitly when evidence is missing.
+  - Use bullets, paths, commands, and concrete next actions instead of long paragraphs.
+  - When the user asks for an explanation, use concise facts or a table instead of narrative prose.
 
 ## Well-Known Locations
 
@@ -79,7 +80,7 @@ Keep gameplans and notes version-controlled when the repository is available. Sh
 - Worktree: `~/workspace/<repo>-<EPT-ticket>-<identifier>`; EPT ticket ID required in every worktree name/path
 - Gameplan: `~/workspace/gameplans/gameplan-<identifier>.md`
 - LLM-authored Markdown: YAML frontmatter `tags` list containing `"author: llm"`; preserve existing tags; add frontmatter when absent
-- Commit messages: normal English, concise, descriptive
+- Commit messages: ASD-STE100, concise, descriptive
 - Never force push or rewrite history without approval
 
 ## Model Routing
